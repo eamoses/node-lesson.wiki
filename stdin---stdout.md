@@ -1,4 +1,4 @@
-YouTube Video Notes
+# YouTube Video Notes
 
 Focusing on the Process object in node, we'll go over what `stdin` and `stdout` do.
 
@@ -6,4 +6,41 @@ Focusing on the Process object in node, we'll go over what `stdin` and `stdout` 
 
 `STDOUT`: Standart Output
 
-These serve as a way to communicate with a process while it is running.
+These two objects serve as a way to communicate with a process while it is running.
+
+1. Using them to read and write data to the terminal
+We've been using `stdin` and `stdout`: The console.log actually uses it to both log the message and add in a line-space to write to the terminal!
+
+Standard process syntax:
+`process.stdout`
+Use the `.write()` method to write strings to the terminal (similar to console.log!)
+
+ADD TO `ask.js` file:
+`process.stdout.write("Hello ");` // notice the space after the "o"
+`process.stdout.write("World! \n\n\n\n");`
+
+THEN:
+// We will ask the questions from an array named `questions`
+var questions = [
+    "What is your name?"
+    "What is your favorite hobby?"
+    "What is your preferred programming language?"
+];
+// Then, we will save the answers to another array called `answers`
+var answers = [];
+// Our function will actually ask questions from our `questions` array using `stdout`
+function ask(i){
+    process.stdout.write(`\n\n\n\n ${questions[i]}`);
+    process.stdout.write("  >  ");
+};
+// Call the function by asking one question at a time
+ask(0)
+// NOTE: If you run this in terminal, you'll notice that our command line prompt prints out after the question. This is where we can introduce and use the `listener`
+// Change `ask.js` in this way:
+process.stdin.on('data', function(data){
+    // When the `ask()` function is called, this callback function will fire and 
+    process.stdout.write('\n', + data.toString().trim() + '\n');
+});
+
+
+2. Using them to communicate with a child process
