@@ -38,6 +38,8 @@ function ask(i){
 ask(0)
 ```
 
+2. Using them to communicate with a child process
+
 ```javascript
 // NOTE: If you run this in terminal, you'll notice that our command line prompt prints out after the question. This is where we can introduce and use the `listener`
 // Change `ask.js` in this way:
@@ -53,9 +55,9 @@ Nodejs is using `stdin` process when we answer the question within the terminal.
 
 To stop the application, we have to hit `control`+`c`
 
-## Saving to Answers Array
+### Saving to Answers Array
 
-Now we can change the code within the data callback to save the answers to our questions to the `answers` array.
+Now we can change the code within the child process `.on()` data callback to save the answers to our questions to the `answers` array.
 
 ```javascript
 process.stdin.on('data', function(data){
@@ -82,5 +84,3 @@ process.on('exit', function(){
     process.stdout.write("\n\n\n"); 
 }
 ```
-
-2. Using them to communicate with a child process
