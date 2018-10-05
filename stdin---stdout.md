@@ -53,5 +53,22 @@ Nodejs is using `stdin` process when we answer the question within the terminal.
 
 To stop the application, we have to hit `control`+`c`
 
+## Saving to Answers Array
+
+Now we can change the code within the data callback to save the answers to our questions to the `answers` array.
+
+```javascript
+process.stdin.on('data', function(data){
+    
+    answers.push(data.toString().trim());
+    
+    if (answers.length < questions.length){
+        ask(answers.length);
+    } else {
+        process.exit();
+    }
+
+});
+```
 
 2. Using them to communicate with a child process
