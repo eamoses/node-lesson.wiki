@@ -47,5 +47,11 @@ process.stdin.on('data', function(data){
 });
 ```
 
+Now, when we run the above code in our `ask.js` file, the process doesn't stop. It continues running because we're using Nodejs asynchronously. Since we're waiting for some input, it'll be handled with the asynchronous callback in our `.on()` method call.
+
+Nodejs is using `stdin` process when we answer the question within the terminal.
+
+To stop the application, we have to hit `control`+`c`
+
 
 2. Using them to communicate with a child process
