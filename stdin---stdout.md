@@ -71,4 +71,15 @@ process.stdin.on('data', function(data){
 });
 ```
 
+* Run the above code and show how it just exits the process
+
+Before exiting the process, we'd like to write out our answers to our user.
+
+```javascript
+process.on('exit', function(){
+    process.stdout.write("\n\n\n");
+    process.stdout.write(`Go ${answers[1]} ${answers[0]}, you can finish writing ${answers[2]} later.`
+    process.stdout.write("\n\n\n"); 
+}```
+
 2. Using them to communicate with a child process
