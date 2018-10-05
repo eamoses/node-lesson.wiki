@@ -20,6 +20,7 @@ ADD TO `ask.js` file:
 `process.stdout.write("World! \n\n\n\n");`
 
 THEN:
+```javascript
 // We will ask the questions from an array named `questions`
 var questions = [
     "What is your name?"
@@ -41,6 +42,7 @@ process.stdin.on('data', function(data){
     // When the `ask()` function is called, this callback function will fire and 
     process.stdout.write('\n', + data.toString().trim() + '\n');
 });
+```
 
 
 2. Using them to communicate with a child process
