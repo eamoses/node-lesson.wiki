@@ -80,6 +80,7 @@ process.on('exit', function(){
     process.stdout.write("\n\n\n");
     process.stdout.write(`Go ${answers[1]} ${answers[0]}, you can finish writing ${answers[2]} later.`
     process.stdout.write("\n\n\n"); 
-}```
+}
+```
 
 2. Using them to communicate with a child process
