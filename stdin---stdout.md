@@ -36,6 +36,9 @@ function ask(i){
 };
 // Call the function by asking one question at a time
 ask(0)
+```
+
+```javascript
 // NOTE: If you run this in terminal, you'll notice that our command line prompt prints out after the question. This is where we can introduce and use the `listener`
 // Change `ask.js` in this way:
 process.stdin.on('data', function(data){
