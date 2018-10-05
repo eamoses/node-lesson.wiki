@@ -8,7 +8,7 @@ Focusing on the Process object in node, we'll go over what `stdin` and `stdout` 
 
 These two objects serve as a way to communicate with a process while it is running.
 
-1. Using them to read and write data to the terminal
+## 1. Using them to read and write data to the terminal
 We've been using `stdin` and `stdout`: The console.log actually uses it to both log the message and add in a line-space to write to the terminal!
 
 Standard process syntax:
@@ -38,7 +38,7 @@ function ask(i){
 ask(0)
 ```
 
-2. Using them to communicate with a child process
+## 2. Using them to communicate with a child process
 
 ```javascript
 // NOTE: If you run this in terminal, you'll notice that our command line prompt prints out after the question. This is where we can introduce and use the `listener`
